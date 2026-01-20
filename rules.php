@@ -1,89 +1,61 @@
 <?php
 
+function checktemp($vitalData)
+{
+    $value = $vitalData['value'];
 
-
-
-function checktemp($vitalData){
-
-    $value=$vitalData['value'];
-
-    if($value > 99.5){
-        $vitalData['status'] ='HIGH';
-        $vitalData['message'] ='Fever detected';
-    }
-    elseif($value < 97){
+    if ($value > 99.5) {
+        $vitalData['status'] = 'HIGH';
+        $vitalData['message'] = 'Fever detected';
+    } elseif ($value < 97) {
         $vitalData['status'] = 'LOW';
         $vitalData['message'] = 'Low body temperature';
-
-    }
-     else {
-        
+    } else {
         $vitalData['status'] = 'NORMAL';
         $vitalData['message'] = 'Temperature is normal';
     }
 
     return $vitalData;
-    
 }
 
+function checkpulse($vitalData)
+{
+    $value = $vitalData['value'];
 
-
-function checkpulse($vitalData){
-
-$value=$vitalData['value'];
-
-  if ($value > 100) {
+    if ($value > 100) {
         $vitalData['status'] = 'HIGH';
         $vitalData['message'] = 'Pulse rate high';
-
-}
- elseif ($value < 60) {
-        
+    } elseif ($value < 60) {
         $vitalData['status'] = 'LOW';
         $vitalData['message'] = 'Pulse rate low';
-}
-
- else {
-       
+    } else {
         $vitalData['status'] = 'NORMAL';
         $vitalData['message'] = 'Pulse is normal';
- }
+    }
 
- return $vitalData;
-
+    return $vitalData;
 }
 
+function checkBp($vitalData)
+{
+    $value = $vitalData['value'];
 
-function checkBp($vitalData){
-
-$value=$vitalData['value'];
-
- $parts = explode('/', $value);
-    $systolic = (int)$parts[0];   
+    $parts = explode('/', $value);
+    $systolic = (int)$parts[0];
     $diastolic = (int)$parts[1];
 
     if ($systolic > 140 || $diastolic > 90) {
-        
         $vitalData['status'] = 'HIGH';
         $vitalData['message'] = 'High blood pressure detected';
-    } 
-    elseif ($systolic < 90 || $diastolic < 60) {
-        
+    } elseif ($systolic < 90 || $diastolic < 60) {
         $vitalData['status'] = 'LOW';
         $vitalData['message'] = 'Low blood pressure detected';
-    } 
-    else {
-        
+    } else {
         $vitalData['status'] = 'NORMAL';
         $vitalData['message'] = 'Blood pressure is normal';
     }
-      return $vitalData;
 
-
+    return $vitalData;
 }
-
-
-
-
 
 ?>

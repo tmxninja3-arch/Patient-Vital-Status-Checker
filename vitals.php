@@ -7,11 +7,10 @@ $vitals = [
         'value' => 102
     ],
     [
-        'patient_name' =>'Fenix',
+        'patient_name' => 'Fenix',
         'vital_type' => 'Pulse',
         'value' => 110
     ]
 ];
-
 
 ?>
